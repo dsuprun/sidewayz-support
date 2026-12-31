@@ -1,0 +1,93 @@
+:root {
+    color-scheme: light;
+    --ink: #15191b;
+    --paper: #f5f1e7;
+    --amber: #ffb332;
+    color: var(--ink);
+    background: var(--paper);
+    font: 112.5%/1.6 system-ui, sans-serif;
+}
+* { box-sizing: border-box }
+body { margin: 0 }
+header {
+    position: relative;
+    display: flex;
+    column-gap: .85rem;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    padding-inline: max(1rem, (100% - 40rem) / 2);
+    background: var(--ink);
+    color: var(--paper);
+    border-bottom: .28rem solid var(--amber);
+}
+.mark {
+    display: flex;
+    align-items: center;
+    margin-inline-start: -.75rem;
+    color: inherit;
+    text-decoration: none;
+    font: 900 1.35rem/1 system-ui, sans-serif;
+    letter-spacing: -.03em;
+}
+header details { min-width: 0; flex: 1 1 7em; margin-inline-start: auto }
+header summary { text-align: end; color: var(--amber) }
+summary {
+    cursor: pointer;
+    font-weight: 650;
+    padding: .5rem 0;
+    min-height: 44px;
+    overflow-wrap: anywhere;
+}
+nav {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.5rem), 1fr));
+    gap: .3rem;
+    position: absolute;
+    inset-block-start: 100%;
+    inset-inline-end: max(0px, (100% - 40rem) / 2);
+    width: min(100%, 33rem);
+    max-height: 75vh;
+    max-height: min(75dvh, 100dvh - 100%);
+    overflow-y: auto;
+    background: var(--ink);
+    padding: .8rem;
+}
+nav a { color: var(--paper); padding: .45rem; line-height: 1.4; min-height: 44px; overflow-wrap: anywhere }
+main, footer { max-width: 42rem; padding: 0 1rem; margin: 2rem auto; overflow-wrap: anywhere }
+h1 { margin: 0; font-size: clamp(1.7rem, 5vw, 2.45rem); line-height: 1.22; text-wrap: balance }
+h2 { font-size: 1.3rem; margin: 1.7em 0 .4em }
+p { margin: 1.3em 0; text-wrap: pretty }
+.byline {
+    color: #545a5d;
+    margin: .7rem 0 1.7rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #bfbdb4;
+    font-size: .94rem;
+}
+.byline span { color: #8c600a; margin: 0 .25em }
+.topics { border-top: 1px solid #bfbdb4; margin-top: 2rem }
+.topics details { border-bottom: 1px solid #bfbdb4; padding-block: .2rem }
+.topics summary::marker, .topics span { color: #8c5600 }
+.topics p { margin: .25rem 0 1rem }
+.topics bdi { font-size: .94em; font-weight: 600 }
+a { color: var(--ink); text-underline-offset: .2em }
+.mail, footer a { display: inline-block; font-weight: 700; padding: .65em .9em; max-width: 100% }
+.mail { background: var(--amber) }
+footer a {
+    display: inline-flex;
+    align-items: center;
+    color: var(--paper);
+    background: var(--ink);
+    font-size: .94em;
+    text-wrap: balance;
+}
+footer a span { flex-shrink: 0; color: var(--amber); padding-inline-start: .5em }
+:focus-visible { outline: 3px solid #089ac2; outline-offset: 3px }
+@media (max-width: 21rem) {
+    body { font-size: .92rem }
+    .mark { font-size: 1.05em }
+    .mark img { width: 52px; height: 56px }
+    main, footer { padding-inline: min(1rem, 5vw) }
+    .mail, footer a { padding-inline: min(.8em, 4vw) }
+}
