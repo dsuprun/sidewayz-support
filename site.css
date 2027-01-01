@@ -84,6 +84,10 @@ footer a {
 }
 footer a span { flex-shrink: 0; color: var(--amber); padding-inline-start: .5em }
 :focus-visible { outline: 3px solid #089ac2; outline-offset: 3px }
+/* Allow room for the long words in the German and Russian privacy headings. */
+@media (max-width: 27rem) {
+    h1:lang(de), h1:lang(ru) { font-size: clamp(1.25rem, 7.25vw, 1.7rem); hyphens: auto }
+}
 @media (max-width: 21rem) {
     body { font-size: .92rem }
     .mark { font-size: 1.05em }
